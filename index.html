@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fff7df" />
+    <title>Natal em Vila Meã — Mercado de Natal</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar" aria-label="Cabeçalho do jogo">
+        <a class="brand" href="#" aria-label="Voltar ao início" data-action="home">
+          <img class="association-logo" src="logo-v2.png" alt="Associação Empresarial de Vila Meã" />
+        </a>
+        <button class="icon-button" id="sound-toggle" type="button" aria-label="Desligar som" aria-pressed="true">
+          <span class="sound-on" aria-hidden="true">♪</span>
+          <span class="sound-off" aria-hidden="true">×</span>
+        </button>
+      </header>
+
+      <main id="app" tabindex="-1">
+        <section class="screen screen-home is-active" id="home-screen" aria-labelledby="home-title">
+          <div class="snow snow-one" aria-hidden="true"></div>
+          <div class="snow snow-two" aria-hidden="true"></div>
+          <div class="hero-illustration" aria-hidden="true">
+            <div class="sun"></div>
+            <div class="mountain mountain-back"></div>
+            <div class="mountain mountain-front"></div>
+            <div class="market-awning">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="market-shop">
+              <div class="shop-window">
+                <span class="tree-mini">🎄</span>
+                <span class="gift-mini">🎁</span>
+              </div>
+              <div class="shop-door"></div>
+            </div>
+            <div class="character">
+              <div class="character-hat"><span></span></div>
+              <div class="character-face">
+                <span class="eye left"></span>
+                <span class="eye right"></span>
+                <span class="smile"></span>
+              </div>
+              <div class="character-body">★</div>
+            </div>
+          </div>
+
+          <div class="hero-copy">
+            <p class="eyebrow">Mercado de Natal</p>
+            <h1 id="home-title">Descobre as histórias de Vila Meã!</h1>
+            <p>
+              Visita nove bancas, conhece os clássicos do Natal e ajuda a
+              preparar uma mesa cheia de sabores portugueses.
+            </p>
+            <button class="primary-button" type="button" data-action="start">
+              <span>Começar a aventura</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <p class="small-note">
+              <span aria-hidden="true">★</span>
+              9 bancas · 9 estrelas · muita diversão
+            </p>
+          </div>
+        </section>
+
+        <section class="screen screen-map" id="map-screen" aria-labelledby="map-title">
+          <div class="screen-heading">
+            <p class="eyebrow">O teu passeio</p>
+            <h1 id="map-title">Mercado de Natal</h1>
+            <p>Escolhe uma banca para descobrir a sua história.</p>
+          </div>
+
+          <div class="progress-row" aria-label="Progresso do jogo">
+            <span id="progress-label">0 de 9 bancas</span>
+            <div class="progress-track" aria-hidden="true">
+              <span id="progress-fill"></span>
+            </div>
+            <div class="stars" id="star-count" aria-label="0 estrelas">☆☆☆☆☆☆☆☆</div>
+          </div>
+
+          <div class="market-map" id="market-map"></div>
+          <p class="map-tip">Cada banca só abre quando terminares a anterior.</p>
+        </section>
+
+        <section class="screen screen-story" id="story-screen" aria-labelledby="story-title">
+          <button class="back-button" type="button" data-action="map">← Mercado</button>
+          <div class="story-card">
+            <div class="story-art" id="story-art" aria-hidden="true"></div>
+            <div class="story-content">
+              <p class="eyebrow" id="story-kicker">Banca 1</p>
+              <h1 id="story-title"></h1>
+              <p id="story-text"></p>
+              <div class="story-fact">
+                <span aria-hidden="true">💡</span>
+                <p id="story-fact"></p>
+              </div>
+              <button class="primary-button" type="button" data-action="question">
+                <span>Responder ao desafio</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen screen-question" id="question-screen" aria-labelledby="question-title">
+          <div class="question-top">
+            <button class="back-button" type="button" data-action="story">← História</button>
+            <div class="question-stars" id="question-stars" aria-label="Progresso">☆☆☆☆☆☆☆☆</div>
+          </div>
+          <div class="question-heading">
+            <p class="eyebrow" id="question-kicker">Desafio</p>
+            <h1 id="question-title"></h1>
+            <p id="question-prompt"></p>
+          </div>
+          <div class="answer-grid" id="answer-grid" role="group" aria-label="Escolhas"></div>
+          <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="screen screen-final" id="final-screen" aria-labelledby="final-title">
+          <div class="confetti" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="medal" aria-hidden="true">
+            <span class="medal-ribbon"></span>
+            <span class="medal-circle">★</span>
+          </div>
+          <p class="eyebrow">Missão concluída</p>
+          <h1 id="final-title">Brilhaste no Mercado de Natal!</h1>
+          <p>
+            Descobriste nove histórias e ajudaste o comércio local de Vila Meã
+            a preparar uma celebração cheia de tradição.
+          </p>
+          <div class="learned-list" id="learned-list"></div>
+          <button class="primary-button" type="button" data-action="restart">
+            <span>Jogar novamente</span>
+            <span aria-hidden="true">↻</span>
+          </button>
+        </section>
+      </main>
+    </div>
+
+    <audio id="christmas-music" loop preload="auto"></audio>
+    <div class="celebration" id="celebration" aria-hidden="true"></div>
+    <script src="music-data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
